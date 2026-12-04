@@ -1,7 +1,13 @@
 # urPackage
 
-Unreal Engine character packs, mods and tools for UT99, UT2004 and UT3. Maintained by [@jf1shh](https://github.com/jf1shh).
+Classic Unreal characters, carried forward. Character packs, mods and tools for UT99, UT2004 and UT3, made since 2009 by Jared Fisher ([@jf1shh](https://github.com/jf1shh)).
 
 [Unrealizer](https://github.com/urpackage-org/Unrealizer) converts, views and mixes characters, weapons and maps across Unreal games. Open source, GPL-3.0.
 
+**Released:** UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2012)
+
+**Commissions open.** Character ports, rigging and fixes for UT2004 and UT3, and legacy Unreal assets brought into Blender or UE5. A mod diagnosis is $75 and a first character starts at $200. Message [urPackage on ModDB](https://www.moddb.com/members/urpackage) to start.
+
 [Mod Hub](https://urpackage.github.io/) · [ModDB](https://www.moddb.com/members/urpackage) · [Nexus Mods](https://www.nexusmods.com/profile/urPackage) · [GameBanana](https://gamebanana.com/members/808304) · [YouTube](https://www.youtube.com/@urPackage) · [Steam](https://steamcommunity.com/id/urpackage)
+
+<sub>urPackage is made by Jared Fisher. His AI and game builds: [jf1shh.github.io](https://jf1shh.github.io/)</sub>
