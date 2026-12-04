@@ -6,7 +6,7 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 **Released:** UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2012)
 
-**Commissions open.** Character ports, rigging and fixes for UT2004 and UT3, and legacy Unreal assets brought into Blender or UE5. A mod diagnosis is $75 and a first character starts at $200. Message [urPackage on ModDB](https://www.moddb.com/members/urpackage) to start.
+**Commissions open.** Character ports, rigging and fixes for UT2004 and UT3, and legacy Unreal assets brought into Blender or UE5. A mod diagnosis is $75 and a first character starts at $200. Email [urpackage@gmail.com](mailto:urpackage@gmail.com) or message [urPackage on ModDB](https://www.moddb.com/members/urpackage) to start.
 
 [Mod Hub](https://urpackage.github.io/) · [ModDB](https://www.moddb.com/members/urpackage) · [Nexus Mods](https://www.nexusmods.com/profile/urPackage) · [GameBanana](https://gamebanana.com/members/808304) · [YouTube](https://www.youtube.com/@urPackage) · [Steam](https://steamcommunity.com/id/urpackage)
 
