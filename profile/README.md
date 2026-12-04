@@ -4,7 +4,7 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 [Unrealizer](https://github.com/urpackage-org/Unrealizer) converts, views and mixes characters, weapons and maps across Unreal games. Open source, GPL-3.0.
 
-**Released:** UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2012)
+**Released:** Unreal Tournament (1999) Roster · UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2010)
 
 **Commissions open.** Character ports, rigging and fixes for UT2004 and UT3, and legacy Unreal assets brought into Blender or UE5. A mod diagnosis is $75 and a first character starts at $200. Email [urpackage@gmail.com](mailto:urpackage@gmail.com) or message [urPackage on ModDB](https://www.moddb.com/members/urpackage) to start.
 
