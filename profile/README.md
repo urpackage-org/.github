@@ -10,4 +10,4 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 [Mod Hub](https://urpackage.github.io/) · [ModDB](https://www.moddb.com/members/urpackage) · [Nexus Mods](https://www.nexusmods.com/profile/urPackage) · [GameBanana](https://gamebanana.com/members/808304) · [YouTube](https://www.youtube.com/@urPackage) · [Steam](https://steamcommunity.com/id/urpackage)
 
-<sub>urPackage is made by Jared Fisher. His AI and game builds: [jf1shh.github.io](https://jf1shh.github.io/). urPackage™ is a trademark of Jared Fisher.</sub>
+<sub>urPackage is made by Jared Fisher. His AI and game builds: [jf1shh.github.io](https://jf1shh.github.io/). urPackage™ is a trademark of Jared Fisher. Fan ports are free and never for sale; characters belong to their owners, and urPackage is not affiliated with Epic Games or any other publisher ([legal](https://urpackage.github.io/legal.html)).</sub>
