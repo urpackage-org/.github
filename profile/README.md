@@ -12,4 +12,4 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 <img src="https://raw.githubusercontent.com/urpackage-org/.github/main/profile/jared-fisher-headshot.png" alt="Jared Fisher" width="56" height="56" align="left">
 
-<sub>urPackage is made by Jared Fisher (jf1shh). His AI and game builds: [jf1shh.github.io](https://jf1shh.github.io/). urPackage™ is a trademark of Jared Fisher. Fan ports are free and never for sale; characters belong to their owners, and urPackage is not affiliated with Epic Games or any other publisher ([legal](https://urpackage.net/legal.html)).</sub>
+<sub>urPackage is made by Jared Fisher (jf1shh). His AI and game work: [jaredfisher.dev](https://jaredfisher.dev/). urPackage™ is a trademark of Jared Fisher. Fan ports are free and never for sale; characters belong to their owners, and urPackage is not affiliated with Epic Games or any other publisher ([legal](https://urpackage.net/legal.html)).</sub>
