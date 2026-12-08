@@ -8,7 +8,7 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 **Commissions open.** Character ports, rigging and fixes for UT2004 and UT3, and legacy Unreal assets brought into Blender or UE5. A mod diagnosis is $75 and a first character starts at $200. Email [urpackage@gmail.com](mailto:urpackage@gmail.com) or message [urPackage on ModDB](https://www.moddb.com/members/urpackage) to start.
 
-[Mod Hub](https://urpackage.net/) · [ModDB](https://www.moddb.com/members/urpackage) · [Nexus Mods](https://www.nexusmods.com/profile/urPackage) · [GameBanana](https://gamebanana.com/members/808304) · [YouTube](https://www.youtube.com/@urPackage) · [Steam](https://steamcommunity.com/id/urpackage)
+[Mod Hub](https://urpackage.net/) · [ModDB](https://www.moddb.com/members/urpackage) · [Nexus Mods](https://www.nexusmods.com/profile/urPackage) · [GameBanana](https://gamebanana.com/members/808304) · [YouTube](https://www.youtube.com/@urPackage) · [Steam](https://steamcommunity.com/id/urpackage) · [Epic Dev](https://dev.epicgames.com/community/profile/2zz21/jfishh)
 
 <img src="https://raw.githubusercontent.com/urpackage-org/.github/main/profile/jared-fisher-headshot.png" alt="Jared Fisher" width="56" height="56" align="left">
 
