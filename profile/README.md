@@ -6,6 +6,8 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 **Released:** Unreal Tournament (1999) Roster · UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2010)
 
+**Found a bug in a pack?** See the [known issues](https://urpackage.net/known-issues.html) or [report it](https://github.com/urpackage-org/mod-packs-issues/issues/new/choose).
+
 **Commissions open.** Character ports, rigging and fixes for UT2004 and UT3, and legacy Unreal assets brought into Blender or UE5. A mod diagnosis is $75 and a first character starts at $200. Email [urpackage@gmail.com](mailto:urpackage@gmail.com) or message [urPackage on ModDB](https://www.moddb.com/members/urpackage) to start.
 
 [Mod Hub](https://urpackage.net/) · [ModDB](https://www.moddb.com/members/urpackage) · [Nexus Mods](https://www.nexusmods.com/profile/urPackage) · [GameBanana](https://gamebanana.com/members/808304) · [YouTube](https://www.youtube.com/@urPackage) · [X](https://x.com/urPackage) · [Bluesky](https://bsky.app/profile/urpackage.bsky.social) · [Steam](https://steamcommunity.com/id/urpackage) · [Epic Dev](https://dev.epicgames.com/community/profile/2zz21/jfishh) · [Patreon](https://www.patreon.com/c/urPackage) · [Ko-fi](https://ko-fi.com/urpackage)
