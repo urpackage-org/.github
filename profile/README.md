@@ -2,9 +2,9 @@
 
 Classic Unreal characters, carried forward. Character packs, mods and tools for UT99, UT2004 and UT3, made since 2009 by Jared Fisher ([@jf1shh](https://github.com/jf1shh)).
 
-[Unrealizer](https://github.com/urpackage-org/Unrealizer) converts, views and mixes characters, weapons and maps across Unreal games. Open source, GPL-3.0.
+[Unrealizer](https://github.com/urpackage-org/Unrealizer) converts, views, ports to UT2004, and mixes characters, weapons, and maps across UE1 through UE5 games. Open source, GPL-3.0.
 
-**Released:** Unreal Tournament (1999) Roster · UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2010)
+**Released:** Unreal II Characters for UT2004 (v1.1) · Unreal Tournament (1999) Roster · UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2010)
 
 **Found a bug in a pack?** See the [known issues](https://urpackage.net/known-issues.html) or [report it](https://github.com/urpackage-org/mod-packs-issues/issues/new/choose). Questions and modding help: [Discord](https://discord.gg/uz86aNuJX6).
 
