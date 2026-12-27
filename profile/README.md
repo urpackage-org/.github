@@ -4,6 +4,8 @@ Classic Unreal characters, carried forward. Character packs, mods and tools for 
 
 [Unrealizer](https://github.com/urpackage-org/Unrealizer) converts, views, ports to UT2004, and mixes characters, weapons, and maps across UE1 through UE5 games. Open source, GPL-3.0.
 
+[UrGLDrv](https://github.com/urpackage-org/UrGLDrv) (`v0.3.3`) is a drop-in OpenGL 4.3+ Core renderer for UT2004 and UT99 on Windows and Linux, with stock parity, Neutral HDR, tunable bloom, and optional `TexturesPBR/` sidecar packs. Open source, MPL-2.0.
+
 **Released:** Unreal II Characters for UT2004 (v1.1) · Unreal Tournament (1999) Roster · UT3 Characters for UT2004 · Unreal Championship 2 Character Pack · Hebeny (UC1) for UT2004 · UT3 character ports (2009 to 2010)
 
 **Found a bug in a pack?** See the [known issues](https://urpackage.net/known-issues.html) or [report it](https://github.com/urpackage-org/mod-packs-issues/issues/new/choose). Questions and modding help: [Discord](https://discord.gg/uz86aNuJX6).
