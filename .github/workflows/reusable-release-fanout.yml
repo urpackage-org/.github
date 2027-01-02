@@ -1,0 +1,219 @@
+name: Reusable Release Fanout
+
+# Shared org-wide release fanout for urpackage-org repositories.
+# Posts a formatted release announcement to the urPackage Discord #releases
+# channel when a stable (non-prerelease) GitHub Release is published.
+#
+# Caller example:
+#   jobs:
+#     fanout:
+#       if: ${{ !github.event.release.prerelease }}
+#       uses: urpackage-org/.github/.github/workflows/reusable-release-fanout.yml@main
+#       with:
+#         product_name: Unrealizer
+#         footer_text: "urPackage • Unreal Engine 1-5 tool"
+#         asset_suffix: "-windows-x86_64.zip"
+#         asset_label: "Windows zip"
+#         download_site_url: "https://urpackage.net/"
+#       secrets:
+#         DISCORD_RELEASES_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+on:
+  workflow_call:
+    inputs:
+      product_name:
+        description: "Human-readable product name (e.g. Unrealizer, UrGLDrv)"
+        required: true
+        type: string
+      footer_text:
+        description: "Discord embed footer text"
+        required: false
+        default: "urPackage"
+        type: string
+      tag:
+        description: "Release tag to announce (defaults to event tag or latest release)"
+        required: false
+        default: ""
+        type: string
+      asset_suffix:
+        description: "Optional asset filename suffix used to display file size in MB"
+        required: false
+        default: ""
+        type: string
+      asset_label:
+        description: "Label for the displayed asset size (e.g. Windows zip)"
+        required: false
+        default: "download"
+        type: string
+      download_site_url:
+        description: "Primary site link shown in the announcement"
+        required: false
+        default: "https://urpackage.net/"
+        type: string
+      discord_role_id:
+        description: "Discord role ID to ping (empty string disables ping)"
+        required: false
+        default: "1582419512827846898"
+        type: string
+      embed_color:
+        description: "Decimal RGB color for the Discord embed (0xFFB61C = 16758300)"
+        required: false
+        default: 16758300
+        type: number
+      skip_discord:
+        description: "Skip Discord announcement"
+        required: false
+        default: false
+        type: boolean
+    secrets:
+      DISCORD_RELEASES_WEBHOOK:
+        description: "Discord #releases channel webhook URL"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Resolve release and post to Discord
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          EVENT_PRERELEASE: ${{ github.event.release.prerelease }}
+          EVENT_DRAFT: ${{ github.event.release.draft }}
+          INPUT_TAG: ${{ inputs.tag }}
+          PRODUCT_NAME: ${{ inputs.product_name }}
+          FOOTER_TEXT: ${{ inputs.footer_text }}
+          ASSET_SUFFIX: ${{ inputs.asset_suffix }}
+          ASSET_LABEL: ${{ inputs.asset_label }}
+          DOWNLOAD_SITE_URL: ${{ inputs.download_site_url }}
+          DISCORD_ROLE_ID: ${{ inputs.discord_role_id }}
+          EMBED_COLOR: ${{ inputs.embed_color }}
+          SKIP_DISCORD: ${{ inputs.skip_discord }}
+          WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import urllib.parse
+          import urllib.request
+
+          repo = os.environ["REPO"]
+          event_pre = os.environ.get("EVENT_PRERELEASE", "").lower() == "true"
+          event_draft = os.environ.get("EVENT_DRAFT", "").lower() == "true"
+          if event_draft:
+              print("::notice::Release is a draft; skipping fanout.")
+              sys.exit(0)
+          if event_pre:
+              print("::notice::Release is a prerelease; skipping public fanout.")
+              sys.exit(0)
+
+          if os.environ.get("SKIP_DISCORD", "").lower() == "true":
+              print("::notice::skip_discord=true; skipping Discord post.")
+              sys.exit(0)
+
+          webhook = os.environ.get("WEBHOOK_URL", "").strip()
+          if not webhook:
+              print("::notice::DISCORD_RELEASES_WEBHOOK secret is not set; skipping Discord post.")
+              sys.exit(0)
+          if not webhook.startswith("https://discord.com/api/webhooks/"):
+              print("::error::DISCORD_RELEASES_WEBHOOK is not a valid Discord webhook URL")
+              sys.exit(1)
+
+          tag = (os.environ.get("INPUT_TAG") or os.environ.get("EVENT_TAG") or "").strip()
+          cmd = ["gh", "release", "view", "--repo", repo, "--json", "tagName,url,body,assets,isDraft,isPrerelease"]
+          if tag:
+              cmd += ["--", tag]
+          res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+          rel = json.loads(res.stdout)
+
+          if rel.get("isDraft") or rel.get("isPrerelease"):
+              print(f"::notice::Release {rel.get('tagName')} is draft/prerelease; skipping public fanout.")
+              sys.exit(0)
+
+          tag = rel["tagName"]
+          ver = tag[1:] if tag.startswith("v") else tag
+          if not re.fullmatch(r"\d+\.\d+\.\d+", ver):
+              print(f"::notice::Tag {tag!r} is not a stable vX.Y.Z release; skipping public fanout.")
+              sys.exit(0)
+
+          product = os.environ["PRODUCT_NAME"].strip()
+          footer = os.environ.get("FOOTER_TEXT", "urPackage").strip() or "urPackage"
+          site_url = os.environ.get("DOWNLOAD_SITE_URL", "https://urpackage.net/").strip()
+          asset_suffix = os.environ.get("ASSET_SUFFIX", "").strip()
+          asset_label = os.environ.get("ASSET_LABEL", "download").strip()
+          role_id = os.environ.get("DISCORD_ROLE_ID", "").strip()
+          try:
+              embed_color = int(float(os.environ.get("EMBED_COLOR", "16758300")))
+          except ValueError:
+              embed_color = 0xFFB61C
+
+          zip_mb = ""
+          if asset_suffix:
+              for asset in rel.get("assets", []):
+                  if asset.get("name", "").endswith(asset_suffix) and asset.get("size", 0) > 0:
+                      zip_mb = f"{asset['size'] / 1048576:.1f}"
+                      break
+
+          body = (rel.get("body") or "").strip()
+          lines = []
+          for raw in body.splitlines():
+              s = raw.strip()
+              if not s or s.lower() in ("what changed:", "## what's changed", "### what's changed"):
+                  continue
+              if s.startswith("- "):
+                  lines.append("\u2022 " + s[2:])
+              else:
+                  lines.append(s)
+          summary = "\n".join(lines)[:3300]
+
+          rel_url = rel["url"]
+          footer_links = f"\n\n**Download:** {site_url} \u00b7 [GitHub Release]({rel_url})"
+          if zip_mb:
+              footer_links += f"\nSize: {zip_mb} MB ({asset_label})"
+
+          if role_id and role_id.isdigit():
+              content = f"<@&{role_id}> **{product} v{ver}** is out!"
+              allowed_mentions = {"parse": [], "roles": [role_id]}
+          else:
+              content = f"**{product} v{ver}** is out!"
+              allowed_mentions = {"parse": []}
+
+          payload = {
+              "username": "urPackage Releases",
+              "avatar_url": "https://github.com/urpackage.png",
+              "content": content,
+              "embeds": [{
+                  "title": f"{product} v{ver}",
+                  "url": rel_url,
+                  "color": embed_color,
+                  "description": (summary + footer_links)[:4000],
+                  "footer": {"text": footer},
+              }],
+              "allowed_mentions": allowed_mentions,
+          }
+
+          parsed_hook = urllib.parse.urlsplit(webhook)
+          q = urllib.parse.parse_qs(parsed_hook.query, keep_blank_values=True)
+          q["wait"] = ["true"]
+          post_url = urllib.parse.urlunsplit(parsed_hook._replace(query=urllib.parse.urlencode(q, doseq=True)))
+
+          req = urllib.request.Request(
+              post_url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "urpackage-release-fanout",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              msg = json.loads(resp.read() or b"{}")
+          print(f"Posted {product} v{ver} to Discord #releases (message {msg.get('id', '?')})")
+          PY

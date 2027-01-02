@@ -4,11 +4,11 @@ Classic Unreal characters, carried forward. Character packs, mods, and open-sour
 
 <a href="https://github.com/urpackage-org/Unrealizer/releases/latest"><img src="https://img.shields.io/github/v/release/urpackage-org/Unrealizer?style=for-the-badge&label=Unrealizer&color=FFB61C&labelColor=090808" alt="Unrealizer latest release"></a> <a href="https://github.com/urpackage-org/Unrealizer/releases"><img src="https://img.shields.io/github/downloads/urpackage-org/Unrealizer/total?style=for-the-badge&label=Downloads&color=19100B&labelColor=090808" alt="Unrealizer downloads"></a> <a href="https://github.com/urpackage-org/UrGLDrv/releases/latest"><img src="https://img.shields.io/github/v/release/urpackage-org/UrGLDrv?style=for-the-badge&label=UrGLDrv&color=FFB61C&labelColor=090808" alt="UrGLDrv latest release"></a> <a href="https://github.com/urpackage-org/UrGLDrv/releases"><img src="https://img.shields.io/github/downloads/urpackage-org/UrGLDrv/total?style=for-the-badge&label=Downloads&color=19100B&labelColor=090808" alt="UrGLDrv downloads"></a>
 
-[Unrealizer](https://github.com/urpackage-org/Unrealizer) (`v0.3.37`) converts, views, ports to UT2004, and mixes characters, weapons, and maps across UE1 through UE5 games, with a built-in 35-tool MCP server. Open source, GPL-3.0.
+[Unrealizer](https://github.com/urpackage-org/Unrealizer) converts, views, ports to UT2004, and mixes characters, weapons, and maps across UE1 through UE5 games, with a built-in 35-tool MCP server. Open source, GPL-3.0.
 
-[UrGLDrv](https://github.com/urpackage-org/UrGLDrv) (`v0.3.8`) is a drop-in OpenGL 4.3+ Core renderer for UT2004 and UT99 on Windows and Linux (all 7 builds), with stock parity, Neutral HDR, tunable bloom, and optional `TexturesPBR/` sidecar packs. Open source, MPL-2.0.
+[UrGLDrv](https://github.com/urpackage-org/UrGLDrv) is a drop-in OpenGL 4.3+ Core renderer for UT2004 and UT99 on Windows and Linux (all 7 builds), with stock parity, Neutral HDR, tunable bloom, and optional `TexturesPBR/` sidecar packs. Open source, MPL-2.0.
 
-**Released:** UT3 Characters for UT2004 (v1.4 + optional UrGLDrv PBR packs) · Unreal II Characters for UT2004 (v1.1) · Unreal Tournament (1999) Roster (v1.1) · Unreal Championship 2 Character Pack (FinalRev 5.5.3) · Hebeny (UC1) for UT2004 (v1.1) · UT3 character ports (2009 to 2010)
+**Released:** UT3 Characters for UT2004 (v1.4 + optional UrGLDrv PBR packs) · Unreal II Characters for UT2004 (v1.1) · Unreal Tournament (1999) Roster (v1.1) · Unreal Championship 2 Character Pack (FinalRev 5.5.3) · Hebeny (UC1) for UT2004 (v1.2 + optional UrGLDrv PBR pack) · UT3 character ports (2009 to 2010)
 
 **Found a bug in a pack?** See the [known issues](https://urpackage.net/known-issues.html) or [report it](https://github.com/urpackage-org/mod-packs-issues/issues/new/choose). Questions and modding help: [Discord](https://discord.gg/uz86aNuJX6).
 
